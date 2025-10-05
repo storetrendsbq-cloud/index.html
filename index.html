@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VectorPro - Vectorización Profesional para Sublimación</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/potrace@2.1.2/dist/potrace.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+            --dark: #34495e;
+            --text: #333;
+            --text-light: #7f8c8d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 1.2rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+        
+        .app-container {
+            display: grid;
+            grid-template-columns: 300px 1fr 300px;
+            gap: 1.5rem;
+            height: calc(100vh - 200px);
+        }
+        
+        .panel {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .panel-header {
+            background: var(--dark);
+            color: white;
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .panel-content {
+            padding: 1.5rem;
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .upload-area {
+            border: 2px dashed var(--secondary);
+            border-radius: 8px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 1.5rem;
+            background: rgba(52, 152, 219, 0.05);
+        }
+        
+        .upload-area:hover {
+            background: rgba(52, 152, 219, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+        
+        .btn-accent {
+            background: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background: #c0392b;
+        }
+        
+        .btn-success {
+            background: var(--success);
+        }
+        
+        .btn-success:hover {
+            background: #27ae60;
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+        }
+        
+        .btn-warning:hover {
+            background: #e67e22;
+        }
+        
+        .control-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .control-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .slider {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 6px;
+            border-radius: 3px;
+            background: #ddd;
+            outline: none;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--secondary);
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .slider-value {
+            min-width: 40px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .preview-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #f9f9f9;
+        }
+        
+        .preview-header {
+            background: var(--light);
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .preview-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: auto;
+            padding: 1rem;
+        }
+        
+        .preview-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .canvas-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        #previewCanvas {
+            max-width: 100%;
+            max-height: 100%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .toolbar {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .tool-btn {
+            padding: 0.5rem 1rem;
+            background: var(--light);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .tool-btn:hover {
+            background: #dde4e6;
+        }
+        
+        .tool-btn.active {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .file-info {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+        
+        .file-info p {
+            margin-bottom: 0.3rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .file-info span {
+            font-weight: 600;
+        }
+        
+        .color-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .color-swatch {
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .color-swatch:hover {
+            transform: scale(1.1);
+        }
+        
+        .progress-container {
+            margin-top: 1rem;
+            background: #f0f0f0;
+            border-radius: 4px;
+            overflow: hidden;
+            height: 8px;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: var(--secondary);
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .results-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .result-item {
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .result-header {
+            background: var(--light);
+            padding: 0.8rem 1rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .result-content {
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background: var(--success);
+            color: white;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90%;
+            overflow: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+        
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .app-container {
+                grid-template-columns: 280px 1fr;
+            }
+            
+            .panel:last-child {
+                grid-column: 1 / -1;
+                margin-top: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <h1>Vector<span>Pro</span></h1>
+            </div>
+            <nav class="nav-links">
+                <a href="#">Inicio</a>
+                <a href="#">Funciones</a>
+                <a href="#">Precios</a>
+                <a href="#">Soporte</a>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="app-container">
+            <!-- Panel de herramientas -->
+            <div class="panel">
+                <div class="panel-header">
+                    <span>Herramientas</span>
+                </div>
+                <div class="panel-content">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">📁</div>
+                        <p>Arrastra y suelta tu imagen aquí</p>
+                        <p>o</p>
+                        <button class="btn btn-block" id="browseBtn">Seleccionar archivo</button>
+                        <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                    </div>
+                    
+                    <div class="file-info" id="fileInfo" style="display: none;">
+                        <p>Archivo: <span id="fileName">-</span></p>
+                        <p>Tamaño: <span id="fileSize">-</span></p>
+                        <p>Dimensiones: <span id="fileDimensions">-</span></p>
+                    </div>
+                    
+                    <div class="toolbar">
+                        <button class="tool-btn" id="cropBtn" title="Recortar">✂️</button>
+                        <button class="tool-btn" id="rotateBtn" title="Rotar">🔄</button>
+                        <button class="tool-btn" id="flipHBtn" title="Voltear horizontal">↔️</button>
+                        <button class="tool-btn" id="flipVBtn" title="Voltear vertical">↕️</button>
+                        <button class="tool-btn" id="resetBtn" title="Restablecer">🔄</button>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Modo de vectorización:</label>
+                        <select id="vectorMode" class="btn-block" style="padding: 0.8rem; border: 1px solid #ddd; border-radius: 6px;">
+                            <option value="auto">Automático</option>
+                            <option value="manual">Manual</option>
+                            <option value="logo">Logo</option>
+                            <option value="art">Arte</option>
+                            <option value="photo">Fotografía</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label" for="threshold">Umbral de detalle:</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="100" value="60" class="slider" id="threshold">
+                            <span class="slider-value" id="thresholdValue">60</span>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label" for="smoothness">Suavizado:</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="100" value="40" class="slider" id="smoothness">
+                            <span class="slider-value" id="smoothnessValue">40</span>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label" for="colors">Número de colores:</label>
+                        <div class="slider-container">
+                            <input type="range" min="2" max="64" value="16" class="slider" id="colors">
+                            <span class="slider-value" id="colorsValue">16</span>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label" for="details">Nivel de detalle:</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="100" value="75" class="slider" id="details">
+                            <span class="slider-value" id="detailsValue">75</span>
+                        </div>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="removeBackground" checked>
+                        <label for="removeBackground">Eliminar fondo</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="smoothEdges" checked>
+                        <label for="smoothEdges">Bordes suaves</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="optimizePaths">
+                        <label for="optimizePaths">Optimizar trazados</label>
+                    </div>
+                    
+                    <div class="progress-container" id="progressContainer" style="display: none;">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    
+                    <button class="btn btn-accent btn-block" id="vectorizeBtn" disabled>Vectorizar Imagen</button>
+                    
+                    <div class="color-palette" id="colorPalette">
+                        <!-- Colores generados dinámicamente -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Vista previa -->
+            <div class="panel">
+                <div class="panel-header">
+                    <span>Vista Previa</span>
+                    <div>
+                        <button class="tool-btn" id="zoomInBtn">+</button>
+                        <button class="tool-btn" id="zoomOutBtn">-</button>
+                        <button class="tool-btn" id="fitBtn">Ajustar</button>
+                    </div>
+                </div>
+                <div class="panel-content">
+                    <div class="preview-container">
+                        <div class="preview-content">
+                            <div class="canvas-container">
+                                <canvas id="previewCanvas"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Resultados y exportación -->
+            <div class="panel">
+                <div class="panel-header">
+                    <span>Resultados</span>
+                </div>
+                <div class="panel-content results-panel">
+                    <div class="result-item">
+                        <div class="result-header">
+                            <span>Vectorizado</span>
+                            <button class="btn btn-success" id="downloadSvgBtn" disabled>Descargar SVG</button>
+                        </div>
+                        <div class="result-content">
+                            <div class="preview-container" style="height: 200px;">
+                                <div class="preview-content" id="svgPreview">
+                                    <p>El resultado vectorizado aparecerá aquí</p>
+                                </div>
+                            </div>
+                            <div class="file-info">
+                                <p>Tamaño estimado: <span id="svgSize">-</span></p>
+                                <p>Número de trazados: <span id="pathsCount">-</span></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="result-item">
+                        <div class="result-header">
+                            <span>Formatos de exportación</span>
+                        </div>
+                        <div class="result-content">
+                            <button class="btn btn-block" id="exportPngBtn" disabled>PNG</button>
+                            <button class="btn btn-block" id="exportPdfBtn" disabled>PDF</button>
+                            <button class="btn btn-block" id="exportEpsBtn" disabled>EPS</button>
+                            <button class="btn btn-block" id="exportDxfBtn" disabled>DXF</button>
+                        </div>
+                    </div>
+                    
+                    <div class="result-item">
+                        <div class="result-header">
+                            <span>Configuración para sublimación</span>
+                        </div>
+                        <div class="result-content">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="invertColors">
+                                <label for="invertColors">Invertir colores (para transfer térmico)</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="addCutLines">
+                                <label for="addCutLines">Añadir líneas de corte</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="addRegistration">
+                                <label for="addRegistration">Añadir marcas de registro</label>
+                            </div>
+                            <button class="btn btn-warning btn-block" id="previewShirtBtn">Vista previa en camiseta</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal para vista previa en camiseta -->
+    <div class="modal" id="shirtModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Vista previa en producto</h2>
+                <button class="close-btn" id="closeShirtModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; margin-bottom: 1rem;">
+                    <select id="productType" style="padding: 0.5rem; border-radius: 4px; border: 1px solid #ddd;">
+                        <option value="tshirt">Camiseta</option>
+                        <option value="hoodie">Hoodie</option>
+                        <option value="mug">Taza</option>
+                        <option value="cap">Gorra</option>
+                    </select>
+                    <select id="productColor" style="padding: 0.5rem; border-radius: 4px; border: 1px solid #ddd; margin-left: 0.5rem;">
+                        <option value="white">Blanco</option>
+                        <option value="black">Negro</option>
+                        <option value="red">Rojo</option>
+                        <option value="blue">Azul</option>
+                    </select>
+                </div>
+                <div id="productPreview" style="background: #f5f5f5; padding: 2rem; border-radius: 8px; text-align: center;">
+                    <p>Selecciona un diseño para ver la vista previa</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">¡Operación completada!</div>
+    
+    <footer>
+        <div class="container">
+            <p>VectorPro - Herramienta profesional de vectorización para sublimación &copy; 2023</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos DOM
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const browseBtn = document.getElementById('browseBtn');
+            const fileInfo = document.getElementById('fileInfo');
+            const fileName = document.getElementById('fileName');
+            const fileSize = document.getElementById('fileSize');
+            const fileDimensions = document.getElementById('fileDimensions');
+            const vectorizeBtn = document.getElementById('vectorizeBtn');
+            const previewCanvas = document.getElementById('previewCanvas');
+            const svgPreview = document.getElementById('svgPreview');
+            const downloadSvgBtn = document.getElementById('downloadSvgBtn');
+            const progressContainer = document.getElementById('progressContainer');
+            const progressBar = document.getElementById('progressBar');
+            const notification = document.getElementById('notification');
+            const shirtModal = document.getElementById('shirtModal');
+            const closeShirtModal = document.getElementById('closeShirtModal');
+            const previewShirtBtn = document.getElementById('previewShirtBtn');
+            const colorPalette = document.getElementById('colorPalette');
+            
+            // Controles deslizantes
+            const thresholdSlider = document.getElementById('threshold');
+            const smoothnessSlider = document.getElementById('smoothness');
+            const colorsSlider = document.getElementById('colors');
+            const detailsSlider = document.getElementById('details');
+            const thresholdValue = document.getElementById('thresholdValue');
+            const smoothnessValue = document.getElementById('smoothnessValue');
+            const colorsValue = document.getElementById('colorsValue');
+            const detailsValue = document.getElementById('detailsValue');
+            
+            // Botones de herramientas
+            const cropBtn = document.getElementById('cropBtn');
+            const rotateBtn = document.getElementById('rotateBtn');
+            const flipHBtn = document.getElementById('flipHBtn');
+            const flipVBtn = document.getElementById('flipVBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const zoomInBtn = document.getElementById('zoomInBtn');
+            const zoomOutBtn = document.getElementById('zoomOutBtn');
+            const fitBtn = document.getElementById('fitBtn');
+            
+            // Botones de exportación
+            const exportPngBtn = document.getElementById('exportPngBtn');
+            const exportPdfBtn = document.getElementById('exportPdfBtn');
+            const exportEpsBtn = document.getElementById('exportEpsBtn');
+            const exportDxfBtn = document.getElementById('exportDxfBtn');
+            
+            // Variables de estado
+            let currentImage = null;
+            let originalImage = null;
+            let canvas = null;
+            let vectorizedSVG = null;
+            let currentZoom = 1;
+            
+            // Inicializar canvas de Fabric.js
+            canvas = new fabric.Canvas('previewCanvas', {
+                backgroundColor: '#f9f9f9',
+                preserveObjectStacking: true
+            });
+            
+            // Configurar eventos para los controles deslizantes
+            thresholdSlider.addEventListener('input', function() {
+                thresholdValue.textContent = this.value;
+            });
+            
+            smoothnessSlider.addEventListener('input', function() {
+                smoothnessValue.textContent = this.value;
+            });
+            
+            colorsSlider.addEventListener('input', function() {
+                colorsValue.textContent = this.value;
+            });
+            
+            detailsSlider.addEventListener('input', function() {
+                detailsValue.textContent = this.value;
+            });
+            
+            // Configurar eventos para la carga de archivos
+            browseBtn.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            fileInput.addEventListener('change', function(e) {
+                if (e.target.files.length > 0) {
+                    handleFile(e.target.files[0]);
+                }
+            });
+            
+            // Configurar eventos para el área de arrastrar y soltar
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, preventDefaults, false);
+            });
+            
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            ['dragenter', 'dragover'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, highlight, false);
+            });
+            
+            ['dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, unhighlight, false);
+            });
+            
+            function highlight() {
+                uploadArea.style.backgroundColor = 'rgba(52, 152, 219, 0.15)';
+                uploadArea.style.borderColor = '#2c3e50';
+            }
+            
+            function unhighlight() {
+                uploadArea.style.backgroundColor = 'rgba(52, 152, 219, 0.05)';
+                uploadArea.style.borderColor = '#3498db';
+            }
+            
+            uploadArea.addEventListener('drop', function(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                
+                if (files.length > 0) {
+                    handleFile(files[0]);
+                }
+            });
+            
+            // Función para manejar el archivo seleccionado
+            function handleFile(file) {
+                // Verificar que sea una imagen
+                if (!file.type.match('image.*')) {
+                    showNotification('Por favor, selecciona un archivo de imagen válido.', 'error');
+                    return;
+                }
+                
+                // Actualizar la información del archivo
+                fileName.textContent = file.name;
+                fileSize.textContent = (file.size / 1024).toFixed(2) + ' KB';
+                fileInfo.style.display = 'block';
+                
+                // Cargar imagen en el canvas
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    fabric.Image.fromURL(e.target.result, function(img) {
+                        // Limpiar canvas
+                        canvas.clear();
+                        
+                        // Escalar imagen para que quepa en el canvas
+                        const maxWidth = canvas.getWidth() - 40;
+                        const maxHeight = canvas.getHeight() - 40;
+                        
+                        if (img.width > maxWidth || img.height > maxHeight) {
+                            const scale = Math.min(maxWidth / img.width, maxHeight / img.height);
+                            img.scale(scale);
+                        }
+                        
+                        // Centrar imagen en el canvas
+                        canvas.setWidth(img.getScaledWidth() + 40);
+                        canvas.setHeight(img.getScaledHeight() + 40);
+                        canvas.centerObject(img);
+                        canvas.add(img);
+                        canvas.renderAll();
+                        
+                        // Guardar referencia a la imagen
+                        currentImage = img;
+                        originalImage = img;
+                        
+                        // Actualizar información de dimensiones
+                        fileDimensions.textContent = `${Math.round(img.width)} × ${Math.round(img.height)} px`;
+                        
+                        // Habilitar botón de vectorización
+                        vectorizeBtn.disabled = false;
+                        
+                        // Generar paleta de colores
+                        generateColorPalette(img);
+                    });
+                };
+                reader.readAsDataURL(file);
+            }
+            
+            // Función para generar paleta de colores
+            function generateColorPalette(img) {
+                // En una implementación real, aquí se analizarían los colores de la imagen
+                // Por ahora, generaremos una paleta de ejemplo
+                const colors = [
+                    '#FF5252', '#FF4081', '#E040FB', '#7C4DFF', '#536DFE',
+                    '#448AFF', '#40C4FF', '#18FFFF', '#64FFDA', '#69F0AE',
+                    '#B2FF59', '#EEFF41', '#FFFF00', '#FFD740', '#FFAB40',
+                    '#FF6E40', '#8D6E63', '#BDBDBD', '#78909C', '#000000'
+                ];
+                
+                colorPalette.innerHTML = '';
+                colors.forEach(color => {
+                    const swatch = document.createElement('div');
+                    swatch.className = 'color-swatch';
+                    swatch.style.backgroundColor = color;
+                    swatch.title = color;
+                    colorPalette.appendChild(swatch);
+                });
+            }
+            
+            // Configurar eventos para herramientas de edición
+            cropBtn.addEventListener('click', function() {
+                showNotification('Modo recorte activado. Arrastra para seleccionar el área.', 'info');
+                // En una implementación real, aquí se activaría el modo recorte de Fabric.js
+            });
+            
+            rotateBtn.addEventListener('click', function() {
+                if (currentImage) {
+                    currentImage.rotate((currentImage.angle + 90) % 360);
+                    canvas.centerObject(currentImage);
+                    canvas.renderAll();
+                    showNotification('Imagen rotada 90°', 'success');
+                }
+            });
+            
+            flipHBtn.addEventListener('click', function() {
+                if (currentImage) {
+                    currentImage.set('flipX', !currentImage.flipX);
+                    canvas.renderAll();
+                    showNotification('Imagen volteada horizontalmente', 'success');
+                }
+            });
+            
+            flipVBtn.addEventListener('click', function() {
+                if (currentImage) {
+                    currentImage.set('flipY', !currentImage.flipY);
+                    canvas.renderAll();
+                    showNotification('Imagen volteada verticalmente', 'success');
+                }
+            });
+            
+            resetBtn.addEventListener('click', function() {
+                if (originalImage) {
+                    canvas.clear();
+                    const img = fabric.util.object.clone(originalImage);
+                    canvas.add(img);
+                    canvas.centerObject(img);
+                    canvas.renderAll();
+                    currentImage = img;
+                    showNotification('Imagen restablecida', 'success');
+                }
+            });
+            
+            // Configurar eventos para zoom
+            zoomInBtn.addEventListener('click', function() {
+                currentZoom += 0.1;
+                applyZoom();
+            });
+            
+            zoomOutBtn.addEventListener('click', function() {
+                currentZoom = Math.max(0.1, currentZoom - 0.1);
+                applyZoom();
+            });
+            
+            fitBtn.addEventListener('click', function() {
+                currentZoom = 1;
+                applyZoom();
+            });
+            
+            function applyZoom() {
+                if (currentImage) {
+                    const originalScaleX = originalImage.scaleX;
+                    const originalScaleY = originalImage.scaleY;
+                    
+                    currentImage.set({
+                        scaleX: originalScaleX * currentZoom,
+                        scaleY: originalScaleY * currentZoom
+                    });
+                    
+                    canvas.centerObject(currentImage);
+                    canvas.renderAll();
+                }
+            }
+            
+            // Configurar evento para el botón de vectorizar
+            vectorizeBtn.addEventListener('click', function() {
+                if (!currentImage) return;
+                
+                // Mostrar progreso
+                progressContainer.style.display = 'block';
+                progressBar.style.width = '0%';
+                
+                // Simular progreso
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += Math.random() * 10;
+                    if (progress >= 100) {
+                        progress = 100;
+                        clearInterval(interval);
+                        
+                        // Vectorizar imagen
+                        vectorizeImage();
+                    }
+                    progressBar.style.width = progress + '%';
+                }, 200);
+            });
+            
+            // Función para vectorizar la imagen
+            function vectorizeImage() {
+                // En una implementación real, aquí se usaría Potrace.js o una biblioteca similar
+                // para convertir la imagen a SVG
+                
+                // Por ahora, simularemos la vectorización con un SVG de ejemplo
+                const threshold = thresholdSlider.value / 100;
+                const smoothness = smoothnessSlider.value / 100;
+                const colors = colorsSlider.value;
+                const details = detailsSlider.value / 100;
+                
+                // Crear un SVG de ejemplo basado en la imagen actual
+                const width = currentImage.getScaledWidth();
+                const height = currentImage.getScaledHeight();
+                
+                // SVG de ejemplo (en una implementación real, esto se generaría automáticamente)
+                vectorizedSVG = `
+                    <svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:rgb(255,255,0);stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:rgb(255,0,0);stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="100%" height="100%" fill="url(#grad1)"/>
+                        <text x="50%" y="50%" font-family="Arial" font-size="24" fill="white" text-anchor="middle" dominant-baseline="middle">
+                            SVG Vectorizado (Ejemplo)
+                        </text>
+                        <circle cx="${width * 0.3}" cy="${height * 0.3}" r="${Math.min(width, height) * 0.1}" fill="blue" opacity="0.7"/>
+                        <circle cx="${width * 0.7}" cy="${height * 0.7}" r="${Math.min(width, height) * 0.1}" fill="green" opacity="0.7"/>
+                    </svg>
+                `;
+                
+                // Mostrar el SVG resultante
+                svgPreview.innerHTML = vectorizedSVG;
+                
+                // Actualizar información del SVG
+                document.getElementById('svgSize').textContent = (vectorizedSVG.length / 1024).toFixed(2) + ' KB';
+                document.getElementById('pathsCount').textContent = '3'; // En una implementación real, contaríamos los trazados
+                
+                // Habilitar botones de descarga y exportación
+                downloadSvgBtn.disabled = false;
+                exportPngBtn.disabled = false;
+                exportPdfBtn.disabled = false;
+                exportEpsBtn.disabled = false;
+                exportDxfBtn.disabled = false;
+                
+                // Ocultar barra de progreso
+                setTimeout(() => {
+                    progressContainer.style.display = 'none';
+                }, 500);
+                
+                showNotification('Imagen vectorizada correctamente', 'success');
+            }
+            
+            // Configurar evento para el botón de descarga SVG
+            downloadSvgBtn.addEventListener('click', function() {
+                if (!vectorizedSVG) return;
+                
+                const blob = new Blob([vectorizedSVG], { type: 'image/svg+xml' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'imagen_vectorizada.svg';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                showNotification('SVG descargado correctamente', 'success');
+            });
+            
+            // Configurar eventos para botones de exportación
+            exportPngBtn.addEventListener('click', function() {
+                showNotification('Exportando a PNG...', 'info');
+                // En una implementación real, aquí se convertiría el SVG a PNG
+            });
+            
+            exportPdfBtn.addEventListener('click', function() {
+                showNotification('Exportando a PDF...', 'info');
+                // En una implementación real, aquí se convertiría el SVG a PDF
+            });
+            
+            exportEpsBtn.addEventListener('click', function() {
+                showNotification('Exportando a EPS...', 'info');
+                // En una implementación real, aquí se convertiría el SVG a EPS
+            });
+            
+            exportDxfBtn.addEventListener('click', function() {
+                showNotification('Exportando a DXF...', 'info');
+                // En una implementación real, aquí se convertiría el SVG a DXF
+            });
+            
+            // Configurar eventos para la vista previa en camiseta
+            previewShirtBtn.addEventListener('click', function() {
+                shirtModal.classList.add('show');
+                
+                // En una implementación real, aquí se renderizaría el diseño en una imagen de producto
+                const productPreview = document.getElementById('productPreview');
+                productPreview.innerHTML = `
+                    <div style="background: white; padding: 2rem; display: inline-block; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                        <p style="margin-bottom: 1rem;">Vista previa del diseño en producto</p>
+                        <div style="width: 200px; height: 200px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; border: 1px dashed #ccc;">
+                            ${vectorizedSVG ? 'Diseño aplicado' : 'Sin diseño'}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            closeShirtModal.addEventListener('click', function() {
+                shirtModal.classList.remove('show');
+            });
+            
+            // Función para mostrar notificaciones
+            function showNotification(message, type = 'success') {
+                notification.textContent = message;
+                
+                // Cambiar color según el tipo
+                if (type === 'error') {
+                    notification.style.backgroundColor = '#e74c3c';
+                } else if (type === 'warning') {
+                    notification.style.backgroundColor = '#f39c12';
+                } else if (type === 'info') {
+                    notification.style.backgroundColor = '#3498db';
+                } else {
+                    notification.style.backgroundColor = '#2ecc71';
+                }
+                
+                notification.classList.add('show');
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
